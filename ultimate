@@ -1,0 +1,509 @@
+-- === ULTIMATE v6.6 – KEY HIDDEN (DISPLAY ONLY FOR USERS) + COPY LINK + RAYFIELD ===
+-- Link: https://link-target.net/1431681/TKvDo0gx7i9f
+-- Key is NOT shown in UI anymore – users must get it from Linkvertise
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- === KEY VARIABLES (HIDDEN) ===
+local CORRECT_KEY = "Xd41zawdDza5DZAYT"
+local LINKVERTISE = "https://link-target.net/1431681/TKvDo0gx7i9f"
+
+-- === CREATE KEY SCREEN ===
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "KeySystemGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 400, 0, 300)
+frame.Position = UDim2.new(0.5, -200, 0.5, -150)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 50)
+title.BackgroundTransparency = 1
+title.Text = "PROTECTED ACCESS"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 24
+title.Parent = frame
+
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(1, -20, 0, 60)
+subtitle.Position = UDim2.new(0, 10, 0, 50)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "Complete the Linkvertise link to get the key.\nThen paste it below."
+subtitle.TextColor3 = Color3.fromRGB(180, 180, 180)
+subtitle.Font = Enum.Font.Gotham
+subtitle.TextSize = 16
+subtitle.TextWrapped = true
+subtitle.Parent = frame
+
+-- === COPY LINK BUTTON ===
+local copyButton = Instance.new("TextButton")
+copyButton.Size = UDim2.new(0.9, 0, 0, 45)
+copyButton.Position = UDim2.new(0.05, 0, 0, 110)
+copyButton.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+copyButton.Text = "COPY LINKVERTISE LINK"
+copyButton.TextColor3 = Color3.new(1, 1, 1)
+copyButton.Font = Enum.Font.GothamBold
+copyButton.TextSize = 16
+copyButton.Parent = frame
+
+local copyCorner = Instance.new("UICorner")
+copyCorner.CornerRadius = UDim.new(0, 8)
+copyCorner.Parent = copyButton
+
+-- === KEY INPUT FIELD ===
+local keyInput = Instance.new("TextBox")
+keyInput.Size = UDim2.new(0.9, 0, 0, 45)
+keyInput.Position = UDim2.new(0.05, 0, 0, 165)
+keyInput.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+keyInput.PlaceholderText = "Paste the key here..."
+keyInput.Text = ""
+keyInput.TextColor3 = Color3.new(1, 1, 1)
+keyInput.Font = Enum.Font.Gotham
+keyInput.TextSize = 16
+keyInput.Parent = frame
+
+local inputCorner = Instance.new("UICorner")
+inputCorner.CornerRadius = UDim.new(0, 8)
+inputCorner.Parent = keyInput
+
+-- === VALIDATE BUTTON ===
+local validateButton = Instance.new("TextButton")
+validateButton.Size = UDim2.new(0.9, 0, 0, 45)
+validateButton.Position = UDim2.new(0.05, 0, 0, 220)
+validateButton.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+validateButton.Text = "VALIDATE KEY"
+validateButton.TextColor3 = Color3.new(0, 0, 0)
+validateButton.Font = Enum.Font.GothamBold
+validateButton.TextSize = 16
+validateButton.Parent = frame
+
+local validateCorner = Instance.new("UICorner")
+validateCorner.CornerRadius = UDim.new(0, 8)
+validateCorner.Parent = validateButton
+
+-- === BUTTON FUNCTIONS ===
+copyButton.MouseButton1Click:Connect(function()
+    setclipboard(LINKVERTISE)
+    copyButton.Text = "LINK COPIED!"
+    task.wait(1.5)
+    copyButton.Text = "COPY LINKVERTISE LINK"
+end)
+
+validateButton.MouseButton1Click:Connect(function()
+    if keyInput.Text == CORRECT_KEY then
+        TweenService:Create(frame, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Position = UDim2.new(0.5, -200, 1.5, 0)}):Play()
+        task.wait(0.5)
+        screenGui:Destroy()
+        loadMainScript()
+    else
+        keyInput.Text = ""
+        keyInput.PlaceholderText = "Incorrect key!"
+        keyInput.PlaceholderColor3 = Color3.fromRGB(255, 100, 100)
+        task.wait(2)
+        keyInput.PlaceholderText = "Paste the key here..."
+        keyInput.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
+    end
+end)
+
+-- === BLOCK ESC ===
+UserInputService.InputBegan:Connect(function(input)
+    if input.KeyCode == Enum.KeyCode.Escape then end
+end)
+
+-- === MAIN FUNCTION (Rayfield + Cheat) ===
+function loadMainScript()
+    local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+    local Window = Rayfield:CreateWindow({
+        Name = "ULTIMATE v1",
+        LoadingTitle = "Loading cheat...",
+        LoadingSubtitle = "ultimate",
+        Theme = "Dark",
+        ToggleUIKeybind = "K",
+        ConfigurationSaving = { Enabled = true, FolderName = "UltimateCheat", FileName = "Settings" },
+        KeySystem = false
+    })
+    Rayfield:Notify({
+        Title = "KEY VALIDATED!",
+        Content = "ULTIMATE v6.6 loaded!\nV = Fly | F = Farm",
+        Duration = 10,
+        Image = 4483362458
+    })
+    -- === SERVICES ===
+    local camera = workspace.CurrentCamera
+    -- === VARIABLES ===
+    local flying = false
+    local noclip = false
+    local infJump = false
+    local godMode = false
+    local espEnabled = false
+    local aimbotEnabled = false
+    local flySpeed = 100
+    local walkSpeed = 16
+    local bodyVel, bodyGyro, flyConn, noclipLoop, infJumpConn
+    local espBoxes = {}
+    local aimbotConn = nil
+    local selectedPlayer = nil
+    local dropdown = nil
+    local flyIndicator = nil
+    -- === MM2 FARM ===
+    local farming = false
+    local collected = {}
+    local farmBodyVel = nil
+    local farmBodyGyro = nil
+    local farmNoclipConn = nil
+    local farmConn = nil
+    local FARM_SPEED = 20
+    -- === AUTOBUY ===
+    local autoBuyCaisses = false
+    local buyLoop = nil
+    -- === UTILITY FUNCTIONS ===
+    local function getMyChar() return player.Character or player.CharacterAdded:Wait() end
+    local function getMyRoot() local char = getMyChar() return char and char:FindFirstChild("HumanoidRootPart") end
+    local function getMyHum() local char = getMyChar() return char and char:FindFirstChild("Humanoid") end
+    -- === FLY INDICATOR ===
+    local function updateFlyIndicator(state)
+        if not flyIndicator then
+            local sg = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+            sg.Name = "FlyInd"; sg.ResetOnSpawn = false
+            local f = Instance.new("Frame", sg)
+            f.Size = UDim2.new(0, 120, 0, 40); f.Position = UDim2.new(1, -140, 0, 20)
+            f.BackgroundColor3 = state and Color3.fromRGB(0, 255, 100) or Color3.fromRGB(100, 100, 100)
+            f.BackgroundTransparency = 0.3
+            local c = Instance.new("UICorner", f); c.CornerRadius = UDim.new(0, 8)
+            local t = Instance.new("TextLabel", f)
+            t.Size = UDim2.new(1,0,1,0); t.BackgroundTransparency = 1
+            t.Text = state and "FLY: ON" or "FLY: OFF"
+            t.TextColor3 = Color3.new(1,1,1); t.Font = Enum.Font.GothamBold; t.TextScaled = true
+            flyIndicator = {Frame = f, Text = t}
+        end
+        flyIndicator.Text.Text = state and "FLY: ON" or "FLY: OFF"
+        flyIndicator.Frame.BackgroundColor3 = state and Color3.fromRGB(0, 255, 100) or Color3.fromRGB(100, 100, 100)
+    end
+    -- === FLY (V) ===
+    local function startFly()
+        local root = getMyRoot(); local hum = getMyHum()
+        if not root or not hum then return end
+        hum.PlatformStand = true
+        bodyVel = Instance.new("BodyVelocity", root); bodyVel.MaxForce = Vector3.new(1e5,1e5,1e5)
+        bodyGyro = Instance.new("BodyGyro", root); bodyGyro.MaxTorque = Vector3.new(1e5,1e5,1e5); bodyGyro.P = 15000
+        flyConn = RunService.Heartbeat:Connect(function()
+            if not flying then return end
+            local cam = camera.CFrame; local move = Vector3.new()
+            if UserInputService:IsKeyDown(Enum.KeyCode.W) then move += cam.LookVector end
+            if UserInputService:IsKeyDown(Enum.KeyCode.S) then move -= cam.LookVector end
+            if UserInputService:IsKeyDown(Enum.KeyCode.A) then move -= cam.RightVector end
+            if UserInputService:IsKeyDown(Enum.KeyCode.D) then move += cam.RightVector end
+            if UserInputService:IsKeyDown(Enum.KeyCode.Space) then move += Vector3.new(0,1,0) end
+            if UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then move -= Vector3.new(0,1,0) end
+            bodyVel.Velocity = move.Magnitude > 0 and (move.Unit * flySpeed) or Vector3.zero
+            bodyGyro.CFrame = cam
+        end)
+        updateFlyIndicator(true)
+    end
+    local function stopFly()
+        flying = false
+        local hum = getMyHum(); if hum then hum.PlatformStand = false end
+        if bodyVel then bodyVel:Destroy() end
+        if bodyGyro then bodyGyro:Destroy() end
+        if flyConn then flyConn:Disconnect() end
+        updateFlyIndicator(false)
+    end
+    local function toggleFly(state)
+        flying = state
+        if state then startFly() else stopFly() end
+    end
+    UserInputService.InputBegan:Connect(function(i,g)
+        if g then return end
+        if i.KeyCode == Enum.KeyCode.V then toggleFly(not flying) end
+    end)
+    -- === NOCLIP ===
+    local function toggleNoclip(state)
+        noclip = state
+        if noclip then
+            noclipLoop = RunService.Stepped:Connect(function()
+                for _, p in pairs(getMyChar():GetDescendants()) do
+                    if p:IsA("BasePart") then p.CanCollide = false end
+                end
+            end)
+        else
+            if noclipLoop then noclipLoop:Disconnect() end
+        end
+    end
+    -- === GOD MODE ===
+    local function toggleGodMode(state)
+        godMode = state
+        local hum = getMyHum()
+        if hum then hum.MaxHealth = state and math.huge or 100; hum.Health = hum.MaxHealth end
+    end
+    -- === INFINITE JUMP ===
+    local function toggleInfJump(state)
+        infJump = state
+        if infJump then
+            infJumpConn = UserInputService.JumpRequest:Connect(function()
+                local hum = getMyHum(); if hum then hum:ChangeState(Enum.HumanoidStateType.Jumping) end
+            end)
+        else
+            if infJumpConn then infJumpConn:Disconnect() end
+        end
+    end
+    -- === ESP, AIMBOT, FARM, AUTOBUY, TP ===
+    -- (All included below)
+    -- === ESP ===
+    local function createESP(plr)
+        if plr == player or espBoxes[plr] then return end
+        local char = plr.Character
+        if not char or not char:FindFirstChild("HumanoidRootPart") then return end
+        local box = Instance.new("BoxHandleAdornment")
+        box.Size = Vector3.new(4, 6, 4)
+        box.Color3 = Color3.fromRGB(255, 0, 0)
+        box.Transparency = 0.7
+        box.Adornee = char
+        box.AlwaysOnTop = true
+        box.ZIndex = 10
+        box.Parent = char
+        local nameTag = Instance.new("BillboardGui")
+        nameTag.Size = UDim2.new(0, 100, 0, 50)
+        nameTag.Adornee = char:FindFirstChild("Head")
+        nameTag.AlwaysOnTop = true
+        nameTag.Parent = char
+        local nameLabel = Instance.new("TextLabel", nameTag)
+        nameLabel.Size = UDim2.new(1,0,1,0)
+        nameLabel.BackgroundTransparency = 1
+        nameLabel.Text = plr.Name
+        nameLabel.TextColor3 = Color3.new(1,1,1)
+        nameLabel.Font = Enum.Font.GothamBold
+        nameLabel.TextStrokeTransparency = 0
+        local distLabel = Instance.new("TextLabel", nameTag)
+        distLabel.Size = UDim2.new(1,0,0.5,0)
+        distLabel.Position = UDim2.new(0,0,0.5,0)
+        distLabel.BackgroundTransparency = 1
+        distLabel.TextColor3 = Color3.fromRGB(0, 255, 255)
+        distLabel.Font = Enum.Font.Gotham
+        distLabel.TextSize = 12
+        espBoxes[plr] = {box, nameTag, nameLabel, distLabel}
+    end
+    local function updateESP()
+        for plr, objs in pairs(espBoxes) do
+            if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+                local root = getMyRoot()
+                local dist = root and (root.Position - plr.Character.HumanoidRootPart.Position).Magnitude or 0
+                objs[4].Text = math.floor(dist) .. "m"
+            else
+                for _, obj in pairs(objs) do if obj and obj.Parent then obj:Destroy() end end
+                espBoxes[plr] = nil
+            end
+        end
+    end
+    local function toggleESP(state)
+        espEnabled = state
+        if state then
+            for _, plr in pairs(Players:GetPlayers()) do
+                if plr.Character then createESP(plr) end
+            end
+            Players.PlayerAdded:Connect(function(plr)
+                plr.CharacterAdded:Connect(function() createESP(plr) end)
+            end)
+            RunService.RenderStepped:Connect(updateESP)
+        else
+            for _, objs in pairs(espBoxes) do
+                for _, obj in pairs(objs) do if obj and obj.Parent then obj:Destroy() end end
+            end
+            espBoxes = {}
+        end
+    end
+    -- === AIMBOT ===
+    local function getClosestPlayer()
+        local closest = nil
+        local minDist = math.huge
+        local root = getMyRoot()
+        if not root then return nil end
+        for _, plr in pairs(Players:GetPlayers()) do
+            if plr ~= player and plr.Character and plr.Character:FindFirstChild("Head") then
+                local head = plr.Character.Head
+                local dist = (root.Position - head.Position).Magnitude
+                if dist < minDist then
+                    minDist = dist
+                    closest = head
+                end
+            end
+        end
+        return closest
+    end
+    local function toggleAimbot(state)
+        aimbotEnabled = state
+        if state then
+            aimbotConn = RunService.RenderStepped:Connect(function()
+                if not aimbotEnabled then return end
+                local target = getClosestPlayer()
+                if target then
+                    camera.CFrame = CFrame.new(camera.CFrame.Position, target.Position)
+                end
+            end)
+        else
+            if aimbotConn then aimbotConn:Disconnect() end
+        end
+    end
+    -- === TP PLAYERS ===
+    local function refreshPlayerList()
+        local names = {"None"}
+        for _, plr in pairs(Players:GetPlayers()) do
+            if plr ~= player then table.insert(names, plr.Name) end
+        end
+        dropdown:Refresh(names, false)
+    end
+    local function teleportToPlayer()
+        if not selectedPlayer or selectedPlayer == player then
+            Rayfield:Notify({Title="TP", Content="Select a player!", Duration=2})
+            return
+        end
+        local targetChar = selectedPlayer.Character
+        local myRoot = getMyRoot()
+        if not targetChar or not targetChar:FindFirstChild("HumanoidRootPart") or not myRoot then
+            Rayfield:Notify({Title="TP", Content="Invalid player!", Duration=2})
+            return
+        end
+        myRoot.CFrame = targetChar.HumanoidRootPart.CFrame + Vector3.new(0, 3, 0)
+        Rayfield:Notify({Title="TP", Content="Teleported to " .. selectedPlayer.Name .. "!", Duration=2})
+    end
+    -- === MM2 FARM ===
+    local function getClosestEventCoin()
+        local closest = nil; local minDist = math.huge
+        for _, obj in pairs(workspace:GetDescendants()) do
+            if obj.Name == "Coin_Server" and obj:IsA("BasePart") and obj.Parent and not collected[obj] then
+                local dist = (getMyRoot().Position - obj.Position).Magnitude
+                if dist < minDist then minDist = dist; closest = obj end
+            end
+        end
+        return closest, minDist
+    end
+    local function enableFarmFly()
+        local root = getMyRoot(); if not root then return end
+        farmBodyVel = Instance.new("BodyVelocity", root); farmBodyVel.MaxForce = Vector3.new(1e5,1e5,1e5)
+        farmBodyGyro = Instance.new("BodyGyro", root); farmBodyGyro.MaxTorque = Vector3.new(1e5,1e5,1e5); farmBodyGyro.P = 10000
+        getMyHum().PlatformStand = true
+    end
+    local function enableFarmNoclip()
+        farmNoclipConn = RunService.Stepped:Connect(function()
+            if not farming then return end
+            for _, p in pairs(getMyChar():GetDescendants()) do
+                if p:IsA("BasePart") then p.CanCollide = false end
+            end
+        end)
+    end
+    local function startFarm()
+        collected = {}
+        enableFarmFly(); enableFarmNoclip()
+        local notified = false
+        farmConn = RunService.Heartbeat:Connect(function()
+            if not farming then return end
+            local coin, dist = getClosestEventCoin()
+            if not coin then
+                farmBodyVel.Velocity = Vector3.zero
+                if not notified then
+                    Rayfield:Notify({Title="MM2", Content="All coins collected! Waiting for new ones...", Duration=3})
+                    notified = true
+                end
+                return
+            end
+            notified = false
+            if dist < 3 then
+                getMyRoot().CFrame = coin.CFrame + Vector3.new(0,3,0)
+                collected[coin] = true; wait(0.3)
+            else
+                local dir = (coin.Position - getMyRoot().Position).Unit
+                farmBodyVel.Velocity = dir * FARM_SPEED
+                farmBodyGyro.CFrame = CFrame.new(getMyRoot().Position, coin.Position)
+            end
+        end)
+    end
+    local function stopFarm()
+        farming = false
+        if farmBodyVel then farmBodyVel:Destroy() end
+        if farmBodyGyro then farmBodyGyro:Destroy() end
+        if farmNoclipConn then farmNoclipConn:Disconnect() end
+        if farmConn then farmConn:Disconnect() end
+        local hum = getMyHum(); if hum then hum.PlatformStand = false end
+    end
+    local function toggleFarm(state)
+        farming = state
+        if state then startFarm() else stopFarm() end
+    end
+    UserInputService.InputBegan:Connect(function(i,g)
+        if g then return end
+        if i.KeyCode == Enum.KeyCode.F then toggleFarm(not farming) end
+    end)
+    -- === AUTOBUY CRATES ===
+    local function startAutoBuyCaisses()
+        autoBuyCaisses = true
+        buyLoop = task.spawn(function()
+            while autoBuyCaisses do
+                pcall(function()
+                    local args = {"Halloween2025Box", "MysteryBox", "Candies2025"}
+                    game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("Shop"):WaitForChild("OpenCrate"):InvokeServer(unpack(args))
+                end)
+                task.wait(1.5)
+            end
+        end)
+        Rayfield:Notify({Title="AutoBuy", Content="Auto opening enabled!", Duration=3})
+    end
+    local function stopAutoBuyCaisses()
+        autoBuyCaisses = false
+        if buyLoop then task.cancel(buyLoop); buyLoop = nil end
+        Rayfield:Notify({Title="AutoBuy", Content="AutoBuy disabled.", Duration=3})
+    end
+    local function toggleAutoBuyCaisses(state)
+        if state then startAutoBuyCaisses() else stopAutoBuyCaisses() end
+    end
+    -- === MM2 TAB ===
+    local MM2Tab = Window:CreateTab("MM2", 6035057964)
+    MM2Tab:CreateLabel("Farm + AutoBuy Event Crates 2025")
+    MM2Tab:CreateToggle({Name="Autofarm Coins", CurrentValue=false, Callback=toggleFarm})
+    MM2Tab:CreateToggle({Name="AutoBuy Event Crates", CurrentValue=false, Callback=toggleAutoBuyCaisses})
+    MM2Tab:CreateButton({Name="Reset Farm", Callback=function() collected = {} end})
+    -- === MAIN TAB ===
+    local MainTab = Window:CreateTab("Main", 4483362458)
+    MainTab:CreateLabel("V = FLY | F = MM2 FARM")
+    MainTab:CreateButton({Name="FLY ON/OFF", Callback=function() toggleFly(not flying) end})
+    MainTab:CreateToggle({Name="Noclip", CurrentValue=false, Callback=toggleNoclip})
+    MainTab:CreateToggle({Name="God Mode", CurrentValue=false, Callback=toggleGodMode})
+    MainTab:CreateToggle({Name="Infinite Jump", CurrentValue=false, Callback=toggleInfJump})
+    MainTab:CreateSlider({Name="Speed", Range={16,300}, Increment=1, CurrentValue=16, Callback=function(v) walkSpeed=v; getMyHum().WalkSpeed = v end})
+    MainTab:CreateSlider({Name="Fly Speed", Range={50,500}, Increment=10, CurrentValue=100, Callback=function(v) flySpeed=v end})
+    MainTab:CreateDivider()
+    MainTab:CreateToggle({Name="ESP", CurrentValue=false, Callback=toggleESP})
+    MainTab:CreateToggle({Name="Aimbot", CurrentValue=false, Callback=toggleAimbot})
+    dropdown = MainTab:CreateDropdown({
+        Name = "TP Player",
+        Options = {"None"},
+        CurrentOption = "None",
+        Callback = function(option)
+            selectedPlayer = option == "None" and nil or Players:FindFirstChild(option)
+        end
+    })
+    MainTab:CreateButton({ Name = "Refresh List", Callback = refreshPlayerList })
+    MainTab:CreateButton({ Name = "TELEPORT", Callback = teleportToPlayer })
+    -- === RESPAWN ===
+    player.CharacterAdded:Connect(function()
+        task.wait(1)
+        local h = getMyHum()
+        if h then h.WalkSpeed = walkSpeed; h.JumpPower = 50 end
+        if flying then startFly() end
+        if farming then enableFarmFly(); enableFarmNoclip() end
+    end)
+    task.spawn(function() task.wait(2); refreshPlayerList() end)
+end
